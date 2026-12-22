@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+}
+
+model Report {
+  id                   String       @id @default(uuid())
+  ticketCode           String       @unique
+  category             String
+  isAnonymous          Boolean      @default(true)
+  encryptedIdentity    String?
+  encryptedTitle       String
+  encryptedDescription String
+  encryptedEvidenceNote String?
+  status               String       @default("PENDING")
+  encryptedAdminNote   String?
+  encryptionTimeMs     Float
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+}
